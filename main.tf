@@ -1,3 +1,8 @@
+variable "instance_count" {
+  type    = number
+  default = 3
+}
+
 data "aws_ami" "app_ami" {
   most_recent = true
   owners      = ["amazon"]
@@ -14,10 +19,11 @@ data "aws_ami" "app_ami" {
 }
 
 resource "aws_instance" "web" {
+  count         = var.instance_count
   ami           = data.aws_ami.app_ami.id
-  instance_type = var.instance_type
+  instance_type = "t3.micro"
 
   tags = {
-    Name = "HelloWorld"
+    Name = "HelloWorld-${count.index + 1}"
   }
 }
